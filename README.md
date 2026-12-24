@@ -7,8 +7,8 @@ This is huge.  Tunio is the first DAW to provide an intermediate level experienc
 
 Tunio runs on Windows 10 and 11.
 
-1. Download the Tunio ZIP from itch.io (link coming soon), right-click it and choose **Extract All**.
-2. Open **TunioLauncher** and press **Install Tunio**.
+1. Download **Tunio Setup** from itch.io (link coming soon).
+2. Open it and press **Install Tunio**.
 3. Open Tunio from your desktop or the Start menu.
 
 If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. Windows shows this for new apps from small makers.
