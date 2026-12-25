@@ -7,7 +7,7 @@ This is huge.  Tunio is the first DAW to provide an intermediate level experienc
 
 Tunio runs on Windows 10 and 11.
 
-1. Download **Tunio Setup** from itch.io (link coming soon).
+1. Download **[Tunio Setup](https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.Setup.exe)**.
 2. Open it and press **Install Tunio**.
 3. Open Tunio from your desktop or the Start menu.
 
@@ -17,4 +17,4 @@ To remove Tunio, go to Windows Settings > Apps > Tunio > Uninstall. Your songs s
 
 ## Updates
 
-New versions are published under Releases on this page. Tunio's launcher installs them by itself, so there's nothing to download here.
+New versions are published under Releases on this page. Tunio's launcher installs them by itself, so you only need to download Tunio Setup once.
