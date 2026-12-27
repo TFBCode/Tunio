@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tunio: a free music studio for Windows and Mac</title>
+<meta name="description" content="Tunio is a free music studio for Windows and Mac, with a real guitar, a drum machine, a piano roll, AutoPitch, mastering and your own VST3 plugins.">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tfbcode.github.io/Tunio/">
+<meta property="og:title" content="Tunio: a free music studio for Windows and Mac">
+<meta property="og:description" content="Easy to pick up, with the piano roll, mixer and plugins you need to finish a real song.">
+<meta property="og:image" content="https://tfbcode.github.io/Tunio/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Outfit:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ground:#0c0c0e;--band:#18191c;--ink:#fff;--soft:#b4b7c0;--coral:#ff5c38;--slant:min(8vw,150px);--gap:clamp(72px,10vw,150px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.1vw,76px)}
+h2{font-size:clamp(32px,4vw,56px)}
+h3{font-size:22px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 40px,1320px);margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:99px;background:var(--coral);color:#0c0c0e;font:600 18px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:#ff7a5c}.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible{border-radius:99px}
+.small{min-height:44px;padding:0 20px;font-size:16px;background:#fff}.small:hover{background:#dfe1e6}
+
+header{position:relative;z-index:2;display:flex;align-items:center;gap:32px;padding-block:22px}
+header img{width:112px}
+header a:first-child{margin-right:auto}
+header a:not(.btn,:first-child){text-decoration:none;font-weight:500;padding:10px 0}
+header a:not(.btn,:first-child):hover{text-decoration:underline;text-underline-offset:5px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(8px,2vw,28px) 0;position:relative;z-index:1}
+.hero p{margin-top:24px;font-size:clamp(18px,1.5vw,21px);max-width:34em}
+.hero .btn{margin-top:36px}
+.hero .about{margin-top:18px;font-size:16px;color:var(--soft)}
+.other{font-weight:600;color:#fff;text-underline-offset:4px}
+.phone-note{display:none}
+.phone .phone-note{display:block}
+
+.cut{--shape:polygon(4% 14%,84% 0,100% 40%,87% 64%,96% 92%,26% 100%,0 78%,13% 47%);position:relative;aspect-ratio:1/.93;margin-right:clamp(-70px,-3vw,0px)}
+.cut i,.cut div{position:absolute;inset:0}
+.cut i{background:var(--coral);clip-path:var(--shape);transform:rotate(7deg)}
+.cut div{overflow:hidden;clip-path:var(--shape);animation:open .9s cubic-bezier(.2,.8,.2,1) both}
+.cut img{position:absolute;max-width:none;width:206%;left:-18%;top:-9%;transform:rotate(-4deg);transform-origin:30% 50%}
+@keyframes open{from{clip-path:polygon(34% 42%,60% 34%,66% 48%,62% 56%,64% 64%,40% 66%,32% 60%,36% 50%)}}
+
+.slab{position:relative;padding-block:calc(var(--slant) + 20px) calc(var(--slant) + 36px);margin-top:calc(var(--slant)*-1);clip-path:polygon(0 var(--slant),100% 0,100% calc(100% - var(--slant)),0 100%)}
+.works{background:var(--band);margin-top:calc(var(--slant)*-1 - 90px);padding-top:calc(var(--slant) + 120px);text-align:center;color:var(--soft)}
+.works ul{display:flex;flex-wrap:wrap;justify-content:center;gap:18px clamp(28px,5vw,76px);list-style:none;margin:22px 0 0;padding:0;font:600 clamp(20px,2vw,28px)/1.2 Outfit,system-ui,sans-serif;color:#8b8f9b}
+
+.features{padding-block:var(--gap)}
+.features>h2{max-width:15em}.features>h2+.one{margin-top:clamp(48px,6vw,84px)}
+.one{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,84px);align-items:center;margin-top:var(--gap)}
+.one.flip{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}.one.flip .shot{order:-1}
+.one p,.roll p{margin-top:18px;color:var(--soft);font-size:18px;max-width:32em}
+.shot{position:relative;padding:clamp(18px,3vw,44px)}
+.shot::before{content:"";position:absolute;inset:0;background:var(--c);clip-path:polygon(0 12%,97% 0,100% 88%,5% 100%)}
+.flip .shot::before{clip-path:polygon(4% 0,100% 10%,95% 100%,0 90%)}
+.shot img{position:relative;border-radius:10px;width:100%}
+
+.roll{background:#f5a048;color:#0c0c0e;padding-block:calc(var(--slant) + var(--gap)*.6)}
+.roll .wrap{display:grid;gap:clamp(32px,4vw,56px)}
+.roll .words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.roll p{color:#2b1a07;margin:0;font-weight:500}
+.roll img{border-radius:12px;width:100%}
+
+.more{padding-block:0 var(--gap)}
+.more dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(28px,4vw,64px);margin:clamp(36px,4vw,60px) 0 0}
+.more dt{font:600 22px/1.25 Outfit,system-ui,sans-serif}
+.more dd{text-wrap:pretty;margin:8px 0 0;color:var(--soft)}
+
+.install{background:var(--band)}
+.install .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,96px);margin-top:clamp(32px,4vw,56px)}
+.steps ol{margin:18px 0 0;padding-left:1.3em}
+.steps li{padding:5px 0 5px 6px}.steps li::marker{color:var(--coral);font-weight:600}
+.steps p{margin-top:16px;color:var(--soft)}
+.steps b{font-weight:600;color:#fff}
+
+.get{background:var(--coral) url(logo-black.png) right max(5vw,calc(50vw - 660px)) bottom 90px/min(38vw,540px) no-repeat;color:#0c0c0e;clip-path:polygon(0 var(--slant),100% 0,100% 100%,0 100%);padding-block:calc(var(--slant) + 72px) 96px}
+.get p{margin-top:16px;font-size:19px;font-weight:500;max-width:32em}
+.get div div{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.get .btn{background:#0c0c0e;color:#fff}.get .btn:hover{background:#2a2b31}
+.get :focus-visible{outline-color:#0c0c0e}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding-block:44px;font-size:15px;color:var(--soft)}
+footer img{width:92px}footer p{flex:1 1 360px;max-width:62em}
+
+dialog{width:min(100% - 32px,540px);max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:18px;padding:32px;background:#24252a;color:#fff}
+dialog::backdrop{background:rgb(0 0 0/.7)}
+dialog h2{font-size:32px}
+dialog .steps h3{display:none}
+dialog form{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:26px}
+dialog button{border:0;cursor:pointer}
+
+@media(max-width:900px){
+.hero,.one,.one.flip,.roll .words{grid-template-columns:minmax(0,1fr)}
+.one.flip .shot{order:0}
+.cut{margin:12px -8px 0}
+.get{background-image:none}
+.works{margin-top:calc(var(--slant)*-1 - 40px);padding-top:calc(var(--slant) + 76px)}
+.more dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+header a:not(.btn,:first-child){display:none}
+.more dl,.install .two{grid-template-columns:minmax(0,1fr)}
+.more dl{gap:28px}
+.hero .btn,.get .btn{width:100%}
+dialog{padding:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cut div{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a href="#top" id="top"><img src="logo-white.png" width="1608" height="613" alt="Tunio"></a>
+  <a href="#features">Features</a>
+  <a href="#install">How to install</a>
+  <a class="btn small" data-get="win" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.Setup.exe">Download</a>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div>
+    <h1>The next step forward for music production</h1>
+    <p>Tunio is a free music studio for your computer. It's easy to pick up, with the piano roll, mixer and plugins you need to finish a real song.</p>
+    <a class="btn" id="main" data-get="win" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.Setup.exe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M3.5 17h13"/></svg><span>Download for Windows</span></a>
+    <p class="about"><span id="about">Free for Windows 10 and 11.</span> <a class="other" id="other" data-get="mac" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.dmg">Get it for Mac</a></p>
+    <p class="about phone-note">Tunio runs on Windows and Mac computers, so open this page on one of those to install it.</p>
+  </div>
+  <div class="cut"><i></i><div><img src="hero.jpg" width="2400" height="1500" alt="A song in Tunio, with drums, bass, guitar and melody tracks above a guitar neck"></div></div>
+</section>
+
+<section class="slab works">
+  <div class="wrap">
+    <p>Works with what you already have</p>
+    <ul><li>VST3 plugins</li><li>MIDI</li><li>SoundFonts</li><li>Serum presets</li><li>MP3</li><li>WAV</li></ul>
+  </div>
+</section>
+
+<div class="features wrap" id="features">
+  <h2>From the first beat to the finished song</h2>
+
+  <section class="one" style="--c:#f2685a">
+    <div><h2>Drums that sound like you</h2>
+    <p>Play twelve pads from your keyboard, or draw a beat in the step sequencer. Swap any drum for a sound of your own, then trim it right there.</p></div>
+    <div class="shot"><img src="drums.jpg" width="1676" height="516" loading="lazy" alt="Twelve drum pads next to the sound wave of the kick drum"></div>
+  </section>
+
+  <section class="one flip" style="--c:#e8cc54">
+    <div><h2>A real guitar, already in tune</h2>
+    <p>Tunio plays recordings of four real guitars, with 26 ready-made sounds. Pick your chords and a strumming pattern, add pedals, and put it in your song.</p></div>
+    <div class="shot"><img src="guitar.jpg" width="1640" height="440" loading="lazy" alt="Guitar chords, a chord diagram and a strumming pattern"></div>
+  </section>
+</div>
+
+<section class="slab roll">
+  <div class="wrap">
+    <div class="words"><h2>A piano roll you can really work in</h2>
+    <p>Slide, chop, strum and arpeggiate notes, and hear each change as you make it. Stuck for an idea? The riff machine writes one for you.</p></div>
+    <img src="roll.jpg" width="1942" height="1036" loading="lazy" alt="Notes in Tunio's piano roll">
+  </div>
+</section>
+
+<div class="features wrap" style="padding-top:0">
+  <section class="one" style="--c:#609af4">
+    <div><h2>Vocals that land on the note</h2>
+    <p>AutoPitch tunes your voice while you sing. Keep it clean, stack harmonies, or turn your voice into a robot or a talkbox.</p></div>
+    <div class="shot"><img src="voice.jpg" width="1696" height="516" loading="lazy" alt="AutoPitch with its key, piano and voice styles"></div>
+  </section>
+
+  <section class="one flip" style="--c:#70c874">
+    <div><h2>Mastering in one click</h2>
+    <p>Pick how the song should feel, and Tunio makes it full, clear and loud. Or choose a song you love, and Tunio shapes yours to sound like it.</p></div>
+    <div class="shot"><img src="master.jpg" width="1572" height="516" loading="lazy" alt="Mastering styles such as Balanced, Loud, Clear and Warm"></div>
+  </section>
+</div>
+
+<section class="more wrap">
+  <h2>And the rest of the studio</h2>
+  <dl>
+    <div><dt>Your own plugins</dt><dd>VST3 instruments and effects open right inside Tunio.</dd></div>
+    <div><dt>Antidote Synth</dt><dd>A wavetable synth that opens Serum presets (.fxp).</dd></div>
+    <div><dt>Sampler</dt><dd>Chop up any sound and play the pieces from your keyboard.</dd></div>
+    <div><dt>More than 60 effects</dt><dd>Reverbs, echoes, compressors, amps, fuzz, tape and plenty more.</dd></div>
+    <div><dt>Mixer</dt><dd>A fader, an equalizer and ten effect slots for every track.</dd></div>
+    <div><dt>SoundFonts</dt><dd>Open .sf2 and .sf3 files and play them like any instrument.</dd></div>
+    <div><dt>Moving from BandLab?</dt><dd>Bring your songs and effect presets with you. Bringing presets may stop working after January 22nd 2027.</dd></div>
+    <div><dt>Older versions</dt><dd>Go back to how your song was before you changed it.</dd></div>
+    <div><dt>Export</dt><dd>Save the song as MP3 or WAV, or every track as its own file.</dd></div>
+  </dl>
+</section>
+
+<section class="slab install" id="install">
+  <div class="wrap">
+    <h2>How to install Tunio</h2>
+    <div class="two">
+      <div class="steps" id="win"><h3>On Windows 10 or 11</h3>
+        <ol><li>Open <b>Tunio Setup</b> from your downloads.</li><li>Press <b>Install Tunio</b>.</li><li>Open Tunio from your desktop or the Start menu.</li></ol>
+        <p>If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>. Windows shows this for new apps from small makers.</p></div>
+      <div class="steps" id="mac"><h3>On a Mac with macOS 11 or newer</h3>
+        <ol><li>Open <b>Tunio.dmg</b> from your downloads, then open <b>Tunio</b> in the window that appears.</li><li>Press <b>Install Tunio</b>.</li><li>Open Tunio from your Applications folder.</li></ol>
+        <p>The first time, your Mac says Apple can't check Tunio. Close that message, open <b>System Settings &gt; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slab get">
+  <div class="wrap">
+    <h2>Get Tunio for free</h2>
+    <p>You only download it once. After that, Tunio updates itself.</p>
+    <div><a class="btn" data-get="win" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.Setup.exe">Download for Windows</a>
+    <a class="btn" data-get="mac" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.dmg">Download for Mac</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <img src="logo-white.png" width="1608" height="613" alt="Tunio">
+  <p>Tunio is independent and isn't connected to BandLab, Xfer Records (the makers of Serum) or Steinberg. VST is a trademark of Steinberg Media Technologies GmbH.</p>
+</footer>
+
+<dialog id="next" aria-labelledby="next-title">
+  <h2 id="next-title">Tunio is downloading</h2>
+  <div class="steps" id="next-steps"></div>
+  <form method="dialog"><button class="btn small">Got it</button><a class="other" id="again" href="#install">Didn't start? Try again</a></form>
+</dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+// These GitHub addresses always give the newest release, and send a file rather than a page.
+const base = 'https://github.com/TFBCode/Tunio/releases/latest/download/';
+const kinds = {
+  win: {file: 'Tunio.Setup.exe', name: 'Windows', about: 'Free for Windows 10 and 11.'},
+  mac: {file: 'Tunio.dmg', name: 'Mac', about: 'Free for macOS 11 or newer.'},
+};
+const apple = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform);
+const phone = /android|iphone|ipad/i.test(navigator.userAgent) || (apple && navigator.maxTouchPoints > 1);
+const mine = apple && !phone ? 'mac' : 'win', theirs = mine === 'mac' ? 'win' : 'mac';
+document.documentElement.classList.toggle('phone', phone);
+
+const aim = (a, kind) => { a.dataset.get = kind; a.href = base + kinds[kind].file; };
+aim($('main'), mine); aim($('other'), theirs); aim(document.querySelector('header .btn'), mine);
+$('main').querySelector('span').textContent = 'Download for ' + kinds[mine].name;
+$('other').textContent = 'Get it for ' + kinds[theirs].name;
+$('about').textContent = kinds[mine].about;
+
+for (const a of document.querySelectorAll('[data-get]')) a.addEventListener('click', () => {
+  $('next-steps').replaceChildren(...[...$(a.dataset.get).children].map(e => e.cloneNode(true)));
+  $('again').href = a.href;
+  $('next').showModal();
+});
+
+// The version and size are a bonus: without an answer the page is still right.
+fetch('https://api.github.com/repos/TFBCode/Tunio/releases/latest').then(r => r.json()).then(r => {
+  const size = r.assets.find(a => a.name === kinds[mine].file).size;
+  if (/^v[\d.]+$/.test(r.tag_name)) $('about').textContent += ` Version ${r.tag_name.slice(1)}, ${Math.round(size / 1e6)}\u00a0MB.`;
+}).catch(() => {});
+}
+</script>
+</body>
+</html>
