@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tunio: a free music studio for Windows and Mac</title>
-<meta name="description" content="Tunio is a free music studio for Windows and Mac, with a real guitar, a drum machine, a piano roll, AutoPitch, mastering and your own VST3 plugins.">
+<meta name="description" content="Tunio is a free music studio for Windows and Mac, with a stem splitter, pitch correction, a real guitar and bass, a piano roll, mastering and your own VST3 plugins.">
 <meta name="theme-color" content="#0c0c0e">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tfbcode.github.io/Tunio/">
@@ -78,6 +78,8 @@ header a:not(.btn,:first-child):hover{text-decoration:underline;text-underline-o
 .roll .words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end}
 .roll p{color:#2b1a07;margin:0;font-weight:500}
 .roll img{border-radius:12px;width:100%}
+.stems{background:#4fc0b5}.stems p{color:#062e2a}
+.stems~.features{padding-top:0}
 
 .more{padding-block:0 var(--gap)}
 .more dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(28px,4vw,64px);margin:clamp(36px,4vw,60px) 0 0}
@@ -164,8 +166,14 @@ dialog{padding:24px}
 
   <section class="one flip" style="--c:#e8cc54">
     <div><h2>A real guitar, already in tune</h2>
-    <p>Tunio plays recordings of four real guitars, with 26 ready-made sounds. Pick your chords and a strumming pattern, add pedals, and put it in your song.</p></div>
+    <p>Tunio plays recordings of five real guitars, with 28 ready-made sounds, from fuzz to an acoustic in the corner of a bedroom. Pick your chords and a strumming pattern, or copy the strumming from a recording.</p></div>
     <div class="shot"><img src="guitar.jpg" width="1640" height="440" loading="lazy" alt="Guitar chords, a chord diagram and a strumming pattern"></div>
+  </section>
+
+  <section class="one" style="--c:#e57bb5">
+    <div><h2>And a bass to go with it</h2>
+    <p>Five real basses with 28 ready-made sounds, from warm and lo-fi to quick and funky. Give it your chords and a groove, and it plays the part for you.</p></div>
+    <div class="shot"><img src="bass.jpg" width="1780" height="506" loading="lazy" alt="A bass neck with a chord on it, and the bass's sound and hand controls"></div>
   </section>
 </div>
 
@@ -181,9 +189,25 @@ dialog{padding:24px}
   <section class="one" style="--c:#609af4">
     <div><h2>Vocals that land on the note</h2>
     <p>AutoPitch tunes your voice while you sing. Keep it clean, stack harmonies, or turn your voice into a robot or a talkbox.</p></div>
-    <div class="shot"><img src="voice.jpg" width="1696" height="516" loading="lazy" alt="AutoPitch with its key, piano and voice styles"></div>
+    <div class="shot"><img src="voice.jpg" width="1698" height="504" loading="lazy" alt="AutoPitch with its key, piano and voice styles"></div>
   </section>
 
+  <section class="one flip" style="--c:#9b7fe6">
+    <div><h2>Fix one note, keep the take</h2>
+    <p>Pitch correction shows every note you sang. Drag a note to where it should be, split it, or change its timing and vibrato. You can always go back to how you sang it.</p></div>
+    <div class="shot"><img src="pitch.jpg" width="2060" height="950" loading="lazy" alt="The Pitch correction window with the notes of a lead vocal"></div>
+  </section>
+</div>
+
+<section class="slab roll stems">
+  <div class="wrap">
+    <div class="words"><h2>Take a song apart</h2>
+    <p>Split Stems gives the vocals, drums, bass, guitar and piano a track of their own. Pull out a voice for a remix, or mute the guitar and play along. It all happens on your computer.</p></div>
+    <img src="stems.jpg" width="2400" height="786" loading="lazy" alt="A song split into tracks for vocals, drums, bass, guitar and the rest">
+  </div>
+</section>
+
+<div class="features wrap">
   <section class="one flip" style="--c:#70c874">
     <div><h2>Mastering in one click</h2>
     <p>Pick how the song should feel, and Tunio makes it full, clear and loud. Or choose a song you love, and Tunio shapes yours to sound like it.</p></div>
@@ -201,6 +225,9 @@ dialog{padding:24px}
     <div><dt>Mixer</dt><dd>A fader, an equalizer and ten effect slots for every track.</dd></div>
     <div><dt>SoundFonts</dt><dd>Open .sf2 and .sf3 files and play them like any instrument.</dd></div>
     <div><dt>Moving from BandLab?</dt><dd>Bring your songs and effect presets with you. Bringing presets may stop working after January 22nd 2027.</dd></div>
+    <div><dt>Sound to notes</dt><dd>Turn a recording into notes you can change in the piano roll.</dd></div>
+    <div><dt>Save to the cloud</dt><dd>Keep your songs in Google Drive, Dropbox or OneDrive. You need that service's own app on your computer.</dd></div>
+    <div><dt>Unsaved work</dt><dd>If Tunio ever closes by itself, it offers your song back the next time you open it.</dd></div>
     <div><dt>Older versions</dt><dd>Go back to how your song was before you changed it.</dd></div>
     <div><dt>Export</dt><dd>Save the song as MP3 or WAV, or every track as its own file.</dd></div>
   </dl>
@@ -232,7 +259,8 @@ dialog{padding:24px}
 
 <footer class="wrap">
   <img src="logo-white.png" width="1608" height="613" alt="Tunio">
-  <p>Tunio is independent and isn't connected to BandLab, Xfer Records (the makers of Serum) or Steinberg. VST is a trademark of Steinberg Media Technologies GmbH.</p>
+  <p>Tunio is independent and isn't connected to BandLab, Xfer Records (the makers of Serum), Steinberg, Google, Dropbox or Microsoft. VST is a trademark of Steinberg Media Technologies GmbH.</p>
+  <p>Tunio plays guitars and basses recorded by <a href="https://github.com/sfzinstruments">Karoryfer Samples</a> and <a href="https://github.com/facebookincubator/Meta-open-sound">Meta Open Sound</a> (CC0), and <a href="https://zenodo.org/records/7044411">EGFxSet</a> by Hegel Pedroza, Gerardo Meza and Iran R. Roman (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed for Tunio). Split Stems uses <a href="https://github.com/starrytong/SCNet">SCNet</a> (MIT) and <a href="https://huggingface.co/becruily/bs-roformer-piano-guitar">bs-roformer-piano-guitar</a> by becruily (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, changed for Tunio). Tunio hears notes with <a href="https://github.com/spotify/basic-pitch">Basic Pitch</a> by Spotify (Apache 2.0).</p>
 </footer>
 
 <dialog id="next" aria-labelledby="next-title">
