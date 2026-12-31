@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tunio: a free music studio for Windows and Mac</title>
-<meta name="description" content="Tunio is a free music studio for Windows and Mac, with a stem splitter, pitch correction, a real guitar and bass, a piano roll, mastering and your own VST3 plugins.">
+<title>Tunio: a free music studio for Windows, Mac and Android</title>
+<meta name="description" content="Tunio is a free music studio for Windows, Mac and Android, with a stem splitter, pitch correction, a real guitar and bass, a piano roll, and mastering in one click.">
 <meta name="theme-color" content="#0c0c0e">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tfbcode.github.io/Tunio/">
-<meta property="og:title" content="Tunio: a free music studio for Windows and Mac">
+<meta property="og:title" content="Tunio: a free music studio for Windows, Mac and Android">
 <meta property="og:description" content="Easy to pick up, with the piano roll, mixer and plugins you need to finish a real song.">
 <meta property="og:image" content="https://tfbcode.github.io/Tunio/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,7 +48,7 @@ header a:not(.btn,:first-child):hover{text-decoration:underline;text-underline-o
 .hero p{margin-top:24px;font-size:clamp(18px,1.5vw,21px);max-width:34em}
 .hero .btn{margin-top:36px}
 .hero .about{margin-top:18px;font-size:16px;color:var(--soft)}
-.other{font-weight:600;color:#fff;text-underline-offset:4px}
+.other{font-weight:600;color:#fff;text-underline-offset:4px;white-space:nowrap}#third{margin-left:14px}
 .phone-note{display:none}
 .phone .phone-note{display:block}
 
@@ -87,7 +87,7 @@ header a:not(.btn,:first-child):hover{text-decoration:underline;text-underline-o
 .more dd{text-wrap:pretty;margin:8px 0 0;color:var(--soft)}
 
 .install{background:var(--band)}
-.install .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,96px);margin-top:clamp(32px,4vw,56px)}
+.install .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px clamp(32px,4vw,64px);margin-top:clamp(32px,4vw,56px)}
 .steps ol{margin:18px 0 0;padding-left:1.3em}
 .steps li{padding:5px 0 5px 6px}.steps li::marker{color:var(--coral);font-weight:600}
 .steps p{margin-top:16px;color:var(--soft)}
@@ -96,6 +96,7 @@ header a:not(.btn,:first-child):hover{text-decoration:underline;text-underline-o
 .get{background:var(--coral) url(logo-black.png) right max(5vw,calc(50vw - 660px)) bottom 90px/min(38vw,540px) no-repeat;color:#0c0c0e;clip-path:polygon(0 var(--slant),100% 0,100% 100%,0 100%);padding-block:calc(var(--slant) + 72px) 96px}
 .get p{margin-top:16px;font-size:19px;font-weight:500;max-width:32em}
 .get div div{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+@media(min-width:901px){.get div div{max-width:min(540px,52vw)}}
 .get .btn{background:#0c0c0e;color:#fff}.get .btn:hover{background:#2a2b31}
 .get :focus-visible{outline-color:#0c0c0e}
 
@@ -119,7 +120,7 @@ dialog button{border:0;cursor:pointer}
 }
 @media(max-width:600px){
 header a:not(.btn,:first-child){display:none}
-.more dl,.install .two{grid-template-columns:minmax(0,1fr)}
+.more dl{grid-template-columns:minmax(0,1fr)}
 .more dl{gap:28px}
 .hero .btn,.get .btn{width:100%}
 dialog{padding:24px}
@@ -140,10 +141,10 @@ dialog{padding:24px}
 <section class="hero wrap">
   <div>
     <h1>The next step forward for music production</h1>
-    <p>Tunio is a free music studio for your computer. It's easy to pick up, with the piano roll, mixer and plugins you need to finish a real song.</p>
+    <p>Tunio is a free music studio for your computer and your Android phone. It's easy to pick up, with the piano roll, mixer and plugins you need to finish a real song.</p>
     <a class="btn" id="main" data-get="win" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.Setup.exe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M3.5 17h13"/></svg><span>Download for Windows</span></a>
-    <p class="about"><span id="about">Free for Windows 10 and 11.</span> <a class="other" id="other" data-get="mac" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.dmg">Get it for Mac</a></p>
-    <p class="about phone-note">Tunio runs on Windows and Mac computers, so open this page on one of those to install it.</p>
+    <p class="about"><span id="about">Free for Windows 10 and 11.</span> <a class="other" id="other" data-get="mac" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.dmg">Get it for Mac</a> <a class="other" id="third" data-get="and" href="https://github.com/TFBCode/Tunio/releases/download/android-1.16.2/Tunio-1.16.2.apk">Get it for Android</a></p>
+    <p class="about phone-note">Tunio runs on Windows, Mac and Android, so open this page on one of those to install it. There is no version for iPhone or iPad.</p>
   </div>
   <div class="cut"><i></i><div><img src="hero.jpg" width="2400" height="1500" alt="A song in Tunio, with drums, bass, guitar and melody tracks above a guitar neck"></div></div>
 </section>
@@ -224,7 +225,7 @@ dialog{padding:24px}
 <section class="more wrap">
   <h2>And the rest of the studio</h2>
   <dl>
-    <div><dt>Your own plugins</dt><dd>VST3 instruments and effects open right inside Tunio.</dd></div>
+    <div><dt>Your own plugins</dt><dd>On Windows and Mac, VST3 instruments and effects open right inside Tunio.</dd></div>
     <div><dt>Antidote Synth</dt><dd>A wavetable synth that opens Serum presets (.fxp).</dd></div>
     <div><dt>MIDI keyboards</dt><dd>Plug in a keyboard or pads and play, with the sustain pedal and both wheels.</dd></div>
     <div><dt>Latency test</dt><dd>Finds how late your microphone is, and lines your recordings up.</dd></div>
@@ -249,6 +250,9 @@ dialog{padding:24px}
       <div class="steps" id="mac"><h3>On a Mac with macOS 11 or newer</h3>
         <ol><li>Open <b>Tunio.dmg</b> from your downloads, then open <b>Tunio</b> in the window that appears.</li><li>Press <b>Install Tunio</b>.</li><li>Open Tunio from your Applications folder.</li></ol>
         <p>The first time, your Mac says Apple can't check Tunio. Close that message, open <b>System Settings &gt; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</p></div>
+      <div class="steps" id="and"><h3>On Android 8 or newer</h3>
+        <ol><li>Open <b>Tunio-1.16.2.apk</b> from your downloads.</li><li>If Android asks, allow your browser to install apps.</li><li>Press <b>Install</b>, then open Tunio.</li></ol>
+        <p>This works on phones, tablets and Chromebooks. It's the first Android version and hasn't been tested on real devices yet. Plugins and BandLab presets are only on Windows and Mac.</p></div>
     </div>
   </div>
 </section>
@@ -256,16 +260,17 @@ dialog{padding:24px}
 <section class="slab get">
   <div class="wrap">
     <h2>Get Tunio for free</h2>
-    <p>You only download it once. After that, Tunio updates itself.</p>
+    <p>On Windows and Mac you only download it once. After that, Tunio updates itself.</p>
     <div><a class="btn" data-get="win" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.Setup.exe">Download for Windows</a>
-    <a class="btn" data-get="mac" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.dmg">Download for Mac</a></div>
+    <a class="btn" data-get="mac" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.dmg">Download for Mac</a>
+    <a class="btn" data-get="and" href="https://github.com/TFBCode/Tunio/releases/download/android-1.16.2/Tunio-1.16.2.apk">Download for Android</a></div>
   </div>
 </section>
 </main>
 
 <footer class="wrap">
   <img src="logo-white.png" width="1608" height="613" alt="Tunio">
-  <p>Tunio is independent and isn't connected to BandLab, Xfer Records (the makers of Serum), Steinberg, Google, Dropbox or Microsoft. VST is a trademark of Steinberg Media Technologies GmbH.</p>
+  <p>Tunio is independent and isn't connected to BandLab, Xfer Records (the makers of Serum), Steinberg, Google, Dropbox or Microsoft. VST is a trademark of Steinberg Media Technologies GmbH. Android is a trademark of Google LLC.</p>
   <p>Tunio plays guitars and basses recorded by <a href="https://github.com/sfzinstruments">Karoryfer Samples</a> and <a href="https://github.com/facebookincubator/Meta-open-sound">Meta Open Sound</a> (CC0), and <a href="https://zenodo.org/records/7044411">EGFxSet</a> by Hegel Pedroza, Gerardo Meza and Iran R. Roman (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed for Tunio). Split Stems uses <a href="https://github.com/starrytong/SCNet">SCNet</a> (MIT) and <a href="https://huggingface.co/becruily/bs-roformer-piano-guitar">bs-roformer-piano-guitar</a> by becruily (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, changed for Tunio). Tunio hears notes with <a href="https://github.com/spotify/basic-pitch">Basic Pitch</a> by Spotify (Apache 2.0).</p>
 </footer>
 
@@ -278,21 +283,26 @@ dialog{padding:24px}
 <script>
 {
 const $ = id => document.getElementById(id);
-// These GitHub addresses always give the newest release, and send a file rather than a page.
-const base = 'https://github.com/TFBCode/Tunio/releases/latest/download/';
+// These GitHub addresses send a file rather than a page. For Windows and Mac they always give the newest
+// release; the Android app has its own release, so its address changes with every version.
+const base = 'https://github.com/TFBCode/Tunio/releases/';
 const kinds = {
-  win: {file: 'Tunio.Setup.exe', name: 'Windows', about: 'Free for Windows 10 and 11.'},
-  mac: {file: 'Tunio.dmg', name: 'Mac', about: 'Free for macOS 11 or newer.'},
+  win: {file: 'Tunio.Setup.exe', at: 'latest/download/', name: 'Windows', about: 'Free for Windows 10 and 11.'},
+  mac: {file: 'Tunio.dmg', at: 'latest/download/', name: 'Mac', about: 'Free for macOS 11 or newer.'},
+  and: {file: 'Tunio-1.16.2.apk', at: 'download/android-1.16.2/', name: 'Android', about: 'Free for Android 8 or newer. Version 1.16.2, 118\u00a0MB.'},
 };
 const apple = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform);
-const phone = /android|iphone|ipad/i.test(navigator.userAgent) || (apple && navigator.maxTouchPoints > 1);
-const mine = apple && !phone ? 'mac' : 'win', theirs = mine === 'mac' ? 'win' : 'mac';
+const phone = /iphone|ipad/i.test(navigator.userAgent) || (apple && navigator.maxTouchPoints > 1);
+// Chromebooks run the Android app.
+const mine = /android|cros/i.test(navigator.userAgent) ? 'and' : apple && !phone ? 'mac' : 'win';
+const [second, third] = Object.keys(kinds).filter(k => k !== mine);
 document.documentElement.classList.toggle('phone', phone);
 
-const aim = (a, kind) => { a.dataset.get = kind; a.href = base + kinds[kind].file; };
-aim($('main'), mine); aim($('other'), theirs); aim(document.querySelector('header .btn'), mine);
+const aim = (a, kind) => { a.dataset.get = kind; a.href = base + kinds[kind].at + kinds[kind].file; };
+aim($('main'), mine); aim($('other'), second); aim($('third'), third); aim(document.querySelector('header .btn'), mine);
 $('main').querySelector('span').textContent = 'Download for ' + kinds[mine].name;
-$('other').textContent = 'Get it for ' + kinds[theirs].name;
+$('other').textContent = 'Get it for ' + kinds[second].name;
+$('third').textContent = 'Get it for ' + kinds[third].name;
 $('about').textContent = kinds[mine].about;
 
 for (const a of document.querySelectorAll('[data-get]')) a.addEventListener('click', () => {
@@ -302,7 +312,7 @@ for (const a of document.querySelectorAll('[data-get]')) a.addEventListener('cli
 });
 
 // The version and size are a bonus: without an answer the page is still right.
-fetch('https://api.github.com/repos/TFBCode/Tunio/releases/latest').then(r => r.json()).then(r => {
+if (mine !== 'and') fetch('https://api.github.com/repos/TFBCode/Tunio/releases/latest').then(r => r.json()).then(r => {
   const size = r.assets.find(a => a.name === kinds[mine].file).size;
   if (/^v[\d.]+$/.test(r.tag_name)) $('about').textContent += ` Version ${r.tag_name.slice(1)}, ${Math.round(size / 1e6)}\u00a0MB.`;
 }).catch(() => {});
