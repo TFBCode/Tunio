@@ -143,7 +143,7 @@ dialog{padding:24px}
     <h1>The next step forward for music production</h1>
     <p>Tunio is a free music studio for your computer and your Android phone. It's easy to pick up, with the piano roll, mixer and plugins you need to finish a real song.</p>
     <a class="btn" id="main" data-get="win" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.Setup.exe"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M3.5 17h13"/></svg><span>Download for Windows</span></a>
-    <p class="about"><span id="about">Free for Windows 10 and 11.</span> <a class="other" id="other" data-get="mac" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.dmg">Get it for Mac</a> <a class="other" id="third" data-get="and" href="https://github.com/TFBCode/Tunio/releases/download/android-1.16.2/Tunio-1.16.2.apk">Get it for Android</a></p>
+    <p class="about"><span id="about">Free for Windows 10 and 11.</span> <a class="other" id="other" data-get="mac" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.dmg">Get it for Mac</a> <a class="other" id="third" data-get="and" href="https://github.com/TFBCode/Tunio/releases/download/android-1.16.3/Tunio-1.16.3.apk">Get it for Android</a></p>
     <p class="about phone-note">Tunio runs on Windows, Mac and Android, so open this page on one of those to install it. There is no version for iPhone or iPad.</p>
   </div>
   <div class="cut"><i></i><div><img src="hero.jpg" width="2400" height="1500" alt="A song in Tunio, with drums, bass, guitar and melody tracks above a guitar neck"></div></div>
@@ -251,7 +251,7 @@ dialog{padding:24px}
         <ol><li>Open <b>Tunio.dmg</b> from your downloads, then open <b>Tunio</b> in the window that appears.</li><li>Press <b>Install Tunio</b>.</li><li>Open Tunio from your Applications folder.</li></ol>
         <p>The first time, your Mac says Apple can't check Tunio. Close that message, open <b>System Settings &gt; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</p></div>
       <div class="steps" id="and"><h3>On Android 8 or newer</h3>
-        <ol><li>Open <b>Tunio-1.16.2.apk</b> from your downloads.</li><li>If Android asks, allow your browser to install apps.</li><li>Press <b>Install</b>, then open Tunio.</li></ol>
+        <ol><li>Open <b>Tunio-1.16.3.apk</b> from your downloads.</li><li>If Android asks, allow your browser to install apps.</li><li>Press <b>Install</b>, then open Tunio.</li></ol>
         <p>This works on phones, tablets and Chromebooks. It's the first Android version and hasn't been tested on real devices yet. Plugins and BandLab presets are only on Windows and Mac.</p></div>
     </div>
   </div>
@@ -263,7 +263,7 @@ dialog{padding:24px}
     <p>On Windows and Mac you only download it once. After that, Tunio updates itself.</p>
     <div><a class="btn" data-get="win" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.Setup.exe">Download for Windows</a>
     <a class="btn" data-get="mac" href="https://github.com/TFBCode/Tunio/releases/latest/download/Tunio.dmg">Download for Mac</a>
-    <a class="btn" data-get="and" href="https://github.com/TFBCode/Tunio/releases/download/android-1.16.2/Tunio-1.16.2.apk">Download for Android</a></div>
+    <a class="btn" data-get="and" href="https://github.com/TFBCode/Tunio/releases/download/android-1.16.3/Tunio-1.16.3.apk">Download for Android</a></div>
   </div>
 </section>
 </main>
@@ -289,7 +289,7 @@ const base = 'https://github.com/TFBCode/Tunio/releases/';
 const kinds = {
   win: {file: 'Tunio.Setup.exe', at: 'latest/download/', name: 'Windows', about: 'Free for Windows 10 and 11.'},
   mac: {file: 'Tunio.dmg', at: 'latest/download/', name: 'Mac', about: 'Free for macOS 11 or newer.'},
-  and: {file: 'Tunio-1.16.2.apk', at: 'download/android-1.16.2/', name: 'Android', about: 'Free for Android 8 or newer. Version 1.16.2, 118\u00a0MB.'},
+  and: {file: 'Tunio-1.16.3.apk', at: 'download/android-1.16.3/', name: 'Android', about: 'Free for Android 8 or newer. Version 1.16.3, 118\u00a0MB.'},
 };
 const apple = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform);
 const phone = /iphone|ipad/i.test(navigator.userAgent) || (apple && navigator.maxTouchPoints > 1);
